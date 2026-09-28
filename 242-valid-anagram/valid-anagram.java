@@ -1,19 +1,14 @@
-class Solution {
-    public boolean isAnagram(String s, String t) {
+class Solution{
+    public static boolean isAnagram(String t, String s){
+        if(t.length() != s.length()) return false;
 
-        if (s.length() != t.length()) return false;
+        char[] T = t.toCharArray();
+        char[] S = s.toCharArray();
 
-        int[] count = new int[26];
+        Arrays.sort(T);
+        Arrays.sort(S);
 
-        for (int i = 0; i < s.length(); i++) {
-            count[s.charAt(i) - 'a']++;
-            count[t.charAt(i) - 'a']--;
-        }
+        return Arrays.equals(T,S);
 
-        for (int c : count) {
-            if (c != 0) return false;
-        }
-
-        return true;
     }
 }
