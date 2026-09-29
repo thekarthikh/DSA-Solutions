@@ -5,30 +5,19 @@ class Solution {
 
         Map<String, List<String>> map = new HashMap<>();
 
-        for (String word : strs) {
-
+        for (String s : strs) {
             int[] count = new int[26];
 
-            for (int i = 0; i < word.length(); i++) {
-                count[word.charAt(i) - 'a']++;
+            for (char c : s.toCharArray()) {
+                count[c - 'a']++;
             }
 
             String key = Arrays.toString(count);
 
-            if (map.containsKey(key)) {
-                map.get(key).add(word);
-            } else {
-                map.put(key, new ArrayList<>());
-                map.get(key).add(word);
-            }
+            map.putIfAbsent(key, new ArrayList<>());
+            map.get(key).add(s);
         }
 
-        List<List<String>> result = new ArrayList<>();
-
-        for (List<String> val : map.values()) {
-            result.add(val);
-        }
-
-        return result;
+        return new ArrayList<>(map.values());
     }
 }
