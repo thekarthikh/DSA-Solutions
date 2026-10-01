@@ -1,32 +1,19 @@
 class Solution {
     public boolean isPalindrome(String s) {
+        StringBuilder clean = new StringBuilder();
 
-        int left = 0, right = s.length() - 1;
+        for(char c:s.toCharArray()){
+            if(Character.isLetterOrDigit(c)){
+                clean.append(Character.toLowerCase(c));
+            }
 
-        while (left < right) {
-            char a = s.charAt(left);
-            char b = s.charAt(right);
+        }
+        String original = clean.toString();
+        String reversed = clean.reverse().toString();
+
+        return original.equals(reversed);
+
 
         
-            if (a >= 'A' && a <= 'Z') a = (char)(a + 32);
-            if (b >= 'A' && b <= 'Z') b = (char)(b + 32);
-
-           
-            if (!((a >= 'a' && a <= 'z') || (a >= '0' && a <= '9'))) {
-                left++;
-                continue;
-            }
-            if (!((b >= 'a' && b <= 'z') || (b >= '0' && b <= '9'))) {
-                right--;
-                continue;
-            }
-
-            if (a != b) return false;
-
-            left++;
-            right--;
-        }
-
-        return true;
     }
 }
