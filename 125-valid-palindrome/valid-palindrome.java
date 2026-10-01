@@ -1,19 +1,28 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        StringBuilder clean = new StringBuilder();
+        int left = 0;
+        int right = s.length()-1;
 
-        for(char c:s.toCharArray()){
-            if(Character.isLetterOrDigit(c)){
-                clean.append(Character.toLowerCase(c));
-            }
+        while(left < right){
+            while(left < right && !isAlphaNumeric(s.charAt(left))) left++;
 
-        }
-        String original = clean.toString();
-        String reversed = clean.reverse().toString();
-
-        return original.equals(reversed);
+            while(left < right && !isAlphaNumeric(s.charAt(right))) right--;
 
 
-        
+            if( Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {return false;}
+
+            left++;
+            right--;
+
+        } 
+        return true;
+
+
+
     }
+        private boolean isAlphaNumeric(char c){
+            return Character.isLetterOrDigit(c);
+        }
+        
+    
 }
