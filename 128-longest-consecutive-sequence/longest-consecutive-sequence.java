@@ -1,30 +1,30 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
-public class Solution {
+class Solution {
     public int longestConsecutive(int[] nums) {
-        Set<Integer> numSet = new HashSet<>();
+        Set<Integer> set = new HashSet<>();
 
         for (int num : nums) {
-            numSet.add(num);
+            set.add(num);
         }
 
-        int longestStreak = 0;
+        int longest = 0;
 
-        for (int num : numSet) {
-            if (!numSet.contains(num - 1)) {
-                int currentNum = num;
-                int currentStreak = 1;
+        for (int num : set) {
+            int count = 1;
 
-                while (numSet.contains(currentNum + 1)) {
-                    currentNum++;
-                    currentStreak++;
+            if (!set.contains(num - 1)) {
+                int curr = num;
+
+                while (set.contains(curr + 1)) {
+                    curr++;
+                    count++;
                 }
 
-                longestStreak = Math.max(longestStreak, currentStreak);
+                longest = Math.max(longest, count);
             }
         }
 
-        return longestStreak;
+        return longest;
     }
 }
